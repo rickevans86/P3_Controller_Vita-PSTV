@@ -1,6 +1,8 @@
-"""Generate original 128px, 8-bit indexed Vita LiveArea icons (requires Pillow)."""
+"""Generate original 128px, 8-bit indexed Vita LiveArea icons.
+Requires Pillow and the DejaVu Sans Bold font (standard Linux font package).
+"""
 from pathlib import Path
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 import math
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,34 +25,57 @@ def make_icon(dest, accent, kind):
         d.rounded_rectangle(box(coords), radius=round(radius*S), fill=fill, outline=outline, width=round(width*S))
     def line(points, fill, width=1):
         d.line([box(p) for p in points], fill=fill, width=round(width*S), joint="curve")
-    def poly(points, fill):
-        d.polygon([box(p) for p in points], fill=fill)
-    # Ring remains visible when the system crops the bubble to a circle.
-    oval((5,5,123,123),None,tuple(int(v*.45) for v in accent),2)
+    def arc_points(x,y,rx,ry,a,b):
+        return [(x+rx*math.cos(math.radians(a+(b-a)*i/24)),
+                 y+ry*math.sin(math.radians(a+(b-a)*i/24))) for i in range(25)]
+    def bezier(p0,p1,p2,p3):
+        return [((1-t)**3*p0[0]+3*(1-t)**2*t*p1[0]+3*(1-t)*t*t*p2[0]+t**3*p3[0],
+                 (1-t)**3*p0[1]+3*(1-t)**2*t*p1[1]+3*(1-t)*t*t*p2[1]+t**3*p3[1])
+                for t in (i/20 for i in range(21))]
+    # Ring is inset so it survives LiveArea's circular mask.
+    oval((5,5,123,123),None,tuple(int(v*.55) for v in accent),2)
     oval((9,9,119,119),None,(64,83,101),1)
-    # Original gamepad silhouette with soft two-tone layers and asymmetric accents.
-    dark=(12,24,40); pale=(235,246,255); mid=(187,207,225)
-    # Silhouette: rounded base with curved left and right hand grips.
-    rect((27,34,101,76),19,dark)
-    oval((17,48,51,88),dark); oval((77,48,111,88),dark)
-    rect((28,37,100,73),17,pale)
-    oval((20,49,50,84),pale); oval((78,49,108,84),pale)
-    rect((40,34,58,41),3,mid); rect((70,34,88,41),3,mid)
-    rect((33,47,39,66),2,dark); rect((26,54,46,60),2,dark)
-    oval((81,45,88,52),accent); oval((90,54,97,61),dark)
-    oval((81,63,88,70),dark); oval((72,54,79,61),dark)
-    oval((47,60,61,74),dark); oval((63,60,77,74),dark)
-    oval((50,63,58,71),mid); oval((66,63,74,71),mid)
-    rect((57,47,71,50),1.3,dark)
-    # Circular lower-right action badge, sized to remain legible at 64px.
-    oval((70,71,115,116), (9,19,30), dark, 2)
-    oval((74,75,111,112), accent)
-    if kind == "install":
-        line([(92.5,82),(92.5,99)],dark,4)
-        poly([(84,93),(101,93),(92.5,103)],dark)
-        line([(82,105),(103,105)],dark,3)
+    dark=(12,24,40); pale=(235,246,255)
+    if kind=="install":
+        # Bold P3 lettering, centered; no Sony logos or game assets.
+        font=ImageFont.truetype("DejaVuSans-Bold.ttf", 53*S)
+        b=d.textbbox((0,0),"P3",font=font)
+        d.text((64*S-(b[2]-b[0])/2-b[0],43*S-(b[3]-b[1])/2-b[1]),"P3",font=font,fill=pale)
+        # Custom chain-link connection symbol, tilted 45 degrees. Two open
+        # rounded link shapes joined by a central stroke, readable at 64px.
+        def rot(p):
+            x,y=p; c=math.sqrt(.5)
+            return (64+c*(x+y),87+c*(-x+y))
+        a=[(-3,-8),(-14,-8)]+arc_points(-14,0,8,8,-90,-270)+[(-3,8)]
+        b=[(3,8),(14,8)]+arc_points(14,0,8,8,90,-90)+[(3,-8)]
+        for path in (a,b):
+            pts=[rot(p) for p in path]; line(pts,accent,5)
+            for x,y in (pts[0],pts[-1]):oval((x-2.5,y-2.5,x+2.5,y+2.5),accent)
+        ends=[rot((-8,0)),rot((8,0))]
+        line(ends,accent,5)
+        for x,y in ends:oval((x-2.5,y-2.5,x+2.5,y+2.5),accent)
     else:
-        line([(79,95),(85,95),(89,86),(94,102),(99,92),(106,92)],dark,3.8)
+        # Original, unfilled gamepad outline. Curved grips and thumb controls
+        # make it identifiable even at small bubble sizes.
+        points=[(38,33),(90,33)]
+        points+=bezier((90,33),(104,33),(108,53),(112,72))[1:]
+        points+=bezier((112,72),(116,91),(102,99),(91,86))[1:]
+        points+=bezier((91,86),(83,77),(80,75),(76,75))[1:]
+        points.append((52,75))
+        points+=bezier((52,75),(48,75),(45,77),(37,86))[1:]
+        points+=bezier((37,86),(26,99),(12,91),(16,72))[1:]
+        points+=bezier((16,72),(20,53),(24,33),(38,33))[1:]
+        line(points,pale,4)
+        line([(36,45),(36,63)],pale,3.5)
+        line([(27,54),(45,54)],pale,3.5)
+        for x,y in ((88,46),(96,54),(88,62),(80,54)):
+            oval((x-2.5,y-2.5,x+2.5,y+2.5),accent)
+        oval((47,59,59,71),None,pale,2.5); oval((65,59,77,71),None,pale,2.5)
+        rect((57,43,71,46),1.5,pale)
+        # Tester action badge. Circle protects the waveform from the outline.
+        oval((72,73,115,116),(9,19,30),dark,1.5)
+        oval((76,77,111,112),accent)
+        line([(80,95),(86,95),(89,86),(94,102),(99,92),(106,92)],dark,3)
     small=img.resize((128,128),Image.Resampling.LANCZOS)
     dest.parent.mkdir(parents=True, exist_ok=True)
     small.quantize(colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(dest, format="PNG", bits=8, optimize=True)
