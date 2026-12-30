@@ -4,9 +4,14 @@ P3Compat is a taiHEN kernel plugin for modded PlayStation TV (PSTV) systems runn
 
 **Current version: v1.1 beta.** The project owner confirmed wireless operation of two aftermarket P3 controllers and one genuine DualShock 3, including reconnection following a console reboot. Compatibility with every clone, other firmware versions and handheld PS Vita has not been verified.
 
-## Downloads
+## Applications
 
-<table><tr><td align="center"><img src="installer/sce_sys/icon0.png" width="96" alt="Installer icon"><br>Installer</td><td align="center"><img src="controller-test/sce_sys/icon0.png" width="96" alt="Controller tester icon"><br>Controller tester</td></tr></table>
+| P3Compat Installer | P3Compat Controller Tester |
+| :---: | :---: |
+| ![P3 lettering with green connection symbol](installer/sce_sys/icon0.png) | ![Controller outline with blue input waveform](controller-test/sce_sys/icon0.png) |
+| [Download Installer VPK](downloads/P3Compat-Installer-v1.1.vpk?raw=true) | [Download Controller Tester VPK](downloads/P3Compat-ControllerTest-v1.1.vpk?raw=true) |
+
+## Downloads
 
 The two VPKs include revised custom LiveArea icons (app metadata version 01.12): P3 lettering with a green connection symbol for the installer, and a controller outline with a blue input waveform for the tester. Their title IDs are unchanged for in-place updates; the kernel plugin remains v1.1.
 
