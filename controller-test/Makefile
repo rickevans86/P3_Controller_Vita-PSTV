@@ -11,9 +11,9 @@ tester.velf: tester.elf
 eboot.bin: tester.velf
 	$(VITASDK)/bin/vita-make-fself -s -c $< $@
 param.sfo:
-	$(VITASDK)/bin/vita-mksfoex -s TITLE_ID=P3TST0001 -s APP_VER=01.10 "P3Compat Controller Test" $@
-P3Compat-ControllerTest-v1.1.vpk: eboot.bin param.sfo
-	$(VITASDK)/bin/vita-pack-vpk -s param.sfo -b eboot.bin $@
+	$(VITASDK)/bin/vita-mksfoex -s TITLE_ID=P3TST0001 -s APP_VER=01.11 "P3Compat Controller Test" $@
+P3Compat-ControllerTest-v1.1.vpk: eboot.bin param.sfo sce_sys/icon0.png
+	$(VITASDK)/bin/vita-pack-vpk -s param.sfo -b eboot.bin -a sce_sys/icon0.png=sce_sys/icon0.png $@
 test:
 	cc -std=c11 -Wall -Wextra -Werror -O2 tests/test.c -o tests/test
 	./tests/test

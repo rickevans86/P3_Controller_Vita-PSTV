@@ -6,6 +6,10 @@ P3Compat is a taiHEN kernel plugin for modded PlayStation TV (PSTV) systems runn
 
 ## Downloads
 
+<table><tr><td align="center"><img src="installer/sce_sys/icon0.png" width="96" alt="Installer icon"><br>Installer</td><td align="center"><img src="controller-test/sce_sys/icon0.png" width="96" alt="Controller tester icon"><br>Controller tester</td></tr></table>
+
+The two VPKs now include matching custom LiveArea icons (app metadata version 01.11). Their title IDs are unchanged for in-place updates; the kernel plugin remains v1.1.
+
 | File | Purpose |
 | --- | --- |
 | [P3Compat-Installer-v1.1.vpk](downloads/P3Compat-Installer-v1.1.vpk?raw=true) | Easy installation and disable utility |
