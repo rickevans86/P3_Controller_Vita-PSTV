@@ -1,0 +1,5 @@
+# P3Compat v1.1 beta
+# Experimental automatic mode: match class 0x2504 and known P3 fingerprint.
+# LESS SECURE: devices can impersonate the class and fingerprint.
+# Use mode=manual plus one verified MAC per line to restrict compatibility.
+mode=auto

@@ -1,0 +1,11 @@
+*.elf
+*.velf
+eboot.bin
+param.sfo
+*/tests/test
+*/tests/preview.*
+installer/src/payload.h
+/plugin/*.skprx
+/installer/*.vpk
+/controller-test/*.vpk
+__pycache__/
