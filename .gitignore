@@ -3,6 +3,7 @@
 eboot.bin
 param.sfo
 */tests/test
+installer/tests/firmware_test
 */tests/preview.*
 installer/src/payload.h
 /plugin/*.skprx

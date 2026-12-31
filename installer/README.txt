@@ -1,9 +1,10 @@
-P3Compat Installer v1.1 - PlayStation TV 3.65
+P3Compat Installer v1.14 - PlayStation TV 3.65
 ================================================
 This VPK installs the exact P3Compat v1.1 kernel plugin that the project owner
 reported working with two aftermarket P3 controllers and a genuine DS3
 after reboot. It does not add Xbox, DualSense or other new controller
-drivers. Installer itself has not yet been tested on physical PS TV.
+drivers. The previous compatibility package installed and launched on
+physical PS TV; the revised warning behavior is awaiting hardware testing.
 
 REQUIREMENTS
 - Modded PlayStation TV running actual firmware 3.65, with taiHEN.
@@ -20,7 +21,10 @@ INSTALL
    access to ur0:tai is necessary to install a kernel plugin.
 3. Launch P3Compat Installer from LiveArea.
 4. Press CROSS to select Install / enable. Read the warning and press
-   CROSS again to confirm.
+   CROSS again to confirm. If HENkaku reports a spoofed or unknown
+   version, the installer warns but does not block these controls.
+   Only install when the actual firmware is 3.65. No need to disable
+   version spoofing. The kernel payload retains its own checks.
 5. On success, press CIRCLE to exit and reboot the PS TV manually.
 6. Connect the aftermarket controller by USB to pair it, unplug it,
    and press PS. Test inputs in the PS TV or P3Compat Controller Test.
@@ -42,7 +46,7 @@ and matching capability fingerprint. Use only in a controlled environment.
 For a more restrictive setup, edit P3Compat.txt to mode=manual, then add
 the verified Bluetooth addresses of the controllers you own, one per line.
 The plugin's existing firmware/module fingerprint checks remain unchanged.
-See the original plugin README for details.
+See the repository README for details.
 
 DISABLE / UNINSTALL
 Launch installer, press SQUARE, then CROSS to confirm. Reboot. This

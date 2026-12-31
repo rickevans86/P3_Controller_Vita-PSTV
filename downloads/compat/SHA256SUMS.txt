@@ -1,2 +1,2 @@
 2bd3935e6ae202a36b5468b12d41bd278ed74213cf12c56d895fb4a5bb285945  P3Compat-ControllerTest-v1.1-compat.vpk
-4fc7a93ac46f0155ddebde887fe99f3da193c244e7e11cfbe17723dce655c7ff  P3Compat-Installer-v1.1-compat.vpk
+db0908615decf661a765f1518a1fab3c0f8523617846f014c319e69ce860a23c  P3Compat-Installer-v1.1-compat.vpk

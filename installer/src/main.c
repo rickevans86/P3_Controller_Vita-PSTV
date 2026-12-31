@@ -10,6 +10,7 @@
 #include <psp2/io/stat.h>
 #include "font.h"
 #include "config.h"
+#include "firmware.h"
 #include "payload.h"
 
 #define W 960
@@ -26,7 +27,8 @@
 static uint32_t *screen;
 static char original[MAX_CFG+1],edited[MAX_CFG+1024],scratch[MAX_CFG+1025],status[96],detail[96];
 static char cfg[64],backup[64],stage[64];
-static int ready;
+static int ready,fw_warning;
+static char fw_message[96];
 static void rect(int x,int y,int w,int h,uint32_t c){
     for(int j=y;j<y+h&&j<H;j++)for(int i=x;i<x+w&&i<W;i++)if(i>=0&&j>=0)screen[j*W+i]=c;
 }
@@ -70,9 +72,14 @@ static int ensure_payload(const char *p,const unsigned char *data,size_t len,int
     return n==(int)len&&!memcmp(scratch,data,len)?0:-1;
 }
 static int detect(void){
+    detail[0]=0;
     SceKernelSystemSwVersion fw={.size=sizeof fw};
+    int fw_result=sceKernelGetSystemSwVersion(&fw);
+    fw_warning=firmware_warning_needed(fw_result,fw.version);
+    firmware_message(fw_message,sizeof fw_message,fw_result,fw.version);
     if(sceKernelIsPSVitaTV()!=1){strcpy(status,"This installer is for PlayStation TV only.");return 0;}
-    if(sceKernelGetSystemSwVersion(&fw)<0||fw.version!=0x03650000u){strcpy(status,"Firmware 3.65 required (disable version spoofing).");return 0;}
+    /* Report an unknown/spoofed firmware to the user, but allow confirmation.
+     * Do not bypass configuration checks or change the kernel's firmware guard. */
     int u=exists("ur0:tai/config.txt"),x=exists("ux0:tai/config.txt");
     if(u<0||x<0){strcpy(status,"Cannot inspect taiHEN configuration.");return 0;}
     if(u&&x){strcpy(status,"Both ur0 and ux0 configs exist. No changes made.");strcpy(detail,"Resolve which config is active before using installer.");return 0;}
@@ -134,7 +141,7 @@ static void operation(int install){
 static void render(uint32_t *fb,int confirm){
     screen=fb;rect(0,0,W,H,BG);
     label(26,22,"P3COMPAT",WHITE,2);
-    label(26,79,"INSTALLER  /  V1.1",BLUE,1);
+    label(26,79,"INSTALLER  /  V1.14",BLUE,1);
     label(26,116,"PlayStation TV - firmware 3.65 only",MUTED,1);
     rect(26,158,908,234,RGB(25,35,51));
     label(42,174,confirm==1?"CONFIRM INSTALL":confirm==2?"CONFIRM DISABLE":"INSTALL OR DISABLE",WHITE,1);
@@ -143,6 +150,7 @@ static void render(uint32_t *fb,int confirm){
         label(42,238,"Matching devices can spoof identity. Use in a controlled area.",AMBER,1);
         label(42,266,"Existing pairing config is kept. Older P3 entries are disabled.",MUTED,1);
         label(42,304,"CROSS: Confirm install      CIRCLE: Cancel",GREEN,1);
+        if(fw_warning)label(42,345,"Continue only if your actual system firmware is 3.65.",AMBER,1);
     }else if(confirm==2){
         label(42,210,"Disable active P3Compat kernel entries only.",WHITE,1);
         label(42,240,"Plugin files and pairing settings are retained for recovery.",MUTED,1);
@@ -155,6 +163,7 @@ static void render(uint32_t *fb,int confirm){
     }
     label(26,408,status,WHITE,1);
     label(26,440,detail,AMBER,1);
+    label(26,470,fw_message,fw_warning?AMBER:MUTED,1);
     label(26,502,"Config backup created before changes. Reboot manually after success.",MUTED,1);
 }
 int main(void){

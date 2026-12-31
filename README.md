@@ -13,7 +13,7 @@ P3Compat is a taiHEN kernel plugin for modded PlayStation TV (PSTV) systems runn
 
 ## Downloads
 
-The two VPKs include revised custom LiveArea icons (app metadata version 01.12): P3 lettering with a green connection symbol for the installer, and a controller outline with a blue input waveform for the tester. Their title IDs are unchanged for in-place updates; the kernel plugin remains v1.1.
+Both VPKs include custom LiveArea icons and use the compatibility package layout confirmed to install on PS TV. The installer is app version `01.14` (`PCIN00001`) and the controller tester is `01.13` (`PCTE00001`). The kernel plugin remains v1.1.
 
 | File | Purpose |
 | --- | --- |
@@ -24,15 +24,12 @@ The two VPKs include revised custom LiveArea icons (app metadata version 01.12):
 
 ## VitaShell installation troubleshooting (0xFFFFFFFF)
 
-VitaShell reports this as a generic installation failure. The original downloads have been verified against the GitHub blobs and their archive and icon formats checked, but the cause on physical hardware is not yet confirmed.
+The project owner confirmed that both uncompressed compatibility VPKs install successfully and the controller tester works on their PS TV. The standard download links now use that same package layout and title IDs. The installer launched successfully but blocked its menu because it could not verify the reported firmware; version 01.14 changes that check to an advisory warning.
 
-Experimental compatibility packages retain the same application executables and icons, use conventional four-letter/five-digit title IDs (`PCIN00001`, `PCTE00001`), new app metadata version `01.13`, and an uncompressed ZIP container. Try the controller tester first:
+- Installer: 75,028 bytes; app version 01.14, title ID `PCIN00001`.
+- Tester: 64,418 bytes; app version 01.13, title ID `PCTE00001`.
 
-- [P3Compat-ControllerTest-v1.1-compat.vpk](downloads/compat/P3Compat-ControllerTest-v1.1-compat.vpk?raw=true) — 64,418 bytes
-- [P3Compat-Installer-v1.1-compat.vpk](downloads/compat/P3Compat-Installer-v1.1-compat.vpk?raw=true) — 74,784 bytes
-- [Compatibility package checksums](downloads/compat/SHA256SUMS.txt)
-
-These are diagnostic builds, not a confirmed fix. Because the app IDs differ, they may create separate bubbles. Do not run the installer or change any kernel configuration just to test VPK installation. If they fail, check transferred file sizes, try the original [no-icon installer](https://github.com/rickevans86/P3_Controller_Vita-PSTV/raw/c46bb0569882c5429c432f08229e6fd7d8573c1c/downloads/P3Compat-Installer-v1.1.vpk) and [no-icon tester](https://github.com/rickevans86/P3_Controller_Vita-PSTV/raw/c46bb0569882c5429c432f08229e6fd7d8573c1c/downloads/P3Compat-ControllerTest-v1.1.vpk), and report the stage at which VitaShell displays the error. The kernel plugin is unchanged.
+The previous `downloads/compat/` links remain available as copies of the standard packages. Older app title IDs may leave separate bubbles. If VitaShell rejects a VPK, check that the transfer completed and the file sizes match. The exact cause of the original packaging error is not confirmed.
 
 ## Compatibility
 
@@ -53,11 +50,11 @@ The plugin uses a bounded compatibility workaround for matching Bluetooth Classi
 1. Make sure your PS TV is modded, runs actual firmware 3.65, has taiHEN and VitaShell installed, and has Unsafe Homebrew enabled. Keep a working wired or genuine controller available.
 2. Back up `ur0:tai/config.txt` to your PC.
 3. Download the installer VPK above, transfer it to the PSTV, open it in VitaShell and accept the extended-permissions prompt.
-4. Launch **P3Compat Installer** from LiveArea. Press **Cross**, read the warning, then press **Cross** again to confirm.
+4. Launch **P3Compat Installer** from LiveArea. Press **Cross**, read the warning, then press **Cross** again to confirm. Reported firmware other than 3.65 (including HENkaku version spoofing or an unavailable version) is a warning rather than a button lockout. Only proceed if the actual firmware is 3.65. The kernel's firmware and module-signature checks remain unchanged.
 5. Exit with **Circle** and manually reboot after a success message.
 6. Pair the aftermarket controller over USB if needed, unplug the cable, and press the PS button. Repeat for any other owned controllers.
 
-The installer copies the unchanged v1.1 binary to `ur0:tai/`, creates an automatic-mode configuration if none exists, preserves an existing pairing config, comments out old P3Compat kernel entries and creates a numbered backup of taiHEN's config. It deliberately refuses to edit a device with competing `ur0:tai/config.txt` and `ux0:tai/config.txt` files, or with only a ux0 config. Resolve that configuration manually first rather than deleting files blindly. The installer was compiled and host-tested, but has not yet been tested on a physical PSTV.
+The installer copies the unchanged v1.1 binary to `ur0:tai/`, creates an automatic-mode configuration if none exists, preserves an existing pairing config, comments out old P3Compat kernel entries and creates a numbered backup of taiHEN's config. It deliberately refuses to edit a device with competing `ur0:tai/config.txt` and `ux0:tai/config.txt` files, or with only a ux0 config. Resolve that configuration manually first rather than deleting files blindly. The previous installer package installed and launched on physical PSTV; the new warning-only behavior has been compiled and host-tested, and still needs hardware confirmation.
 
 ## Manual installation
 
@@ -93,7 +90,7 @@ The example address is fictional. The configuration must be saved as plain text 
 
 ## Controller test app
 
-Install the optional test VPK via VitaShell. It shows digital button presses, per-port progress, analog stick values and pressure channels exposed by the OS. It does not change pairing or firmware. Hold Select + Start to reset the selected port's test progress. PS returns to the system home screen. The app does not currently test motion sensors or rumble; its host tests pass but device testing is still required.
+Install the optional test VPK via VitaShell. It shows digital button presses, per-port progress, analog stick values and pressure channels exposed by the OS. It does not change pairing or firmware. Hold Select + Start to reset the selected port's test progress. PS returns to the system home screen. The app does not currently test motion sensors or rumble; its host tests pass and basic operation was confirmed on physical PS TV.
 
 ## Disable and recover
 
@@ -128,7 +125,7 @@ The installer embeds its pinned, previously tested payload in `installer/payload
 
 If a controller fails, collect `ur0:tai/P3Compat.log` (the log is appended across boots) and describe controller model, wired/wireless behavior, firmware, and installed controller plugins. Review logs for private identifiers before posting. No firmware dumps or personal diagnostics are included in this repository.
 
-**Validation:** Kernel cross-compilation and mocked host regression tests pass. The v1.1 kernel was hardware-tested by the project owner; installer and tester cross-compilation and host tests passed, with physical testing pending. This is experimental homebrew, not an official Sony product. No guarantee is made for untested hardware.
+**Validation:** Kernel cross-compilation and mocked host regression tests pass. The v1.1 kernel was hardware-tested by the project owner; the tester works on physical PS TV and both compatibility VPKs installed successfully. Installer version 01.14 cross-compilation and host tests passed; its updated confirmation and config-writing flow still require physical validation. This is experimental homebrew, not an official Sony product. No guarantee is made for untested hardware.
 
 ## Future development
 
