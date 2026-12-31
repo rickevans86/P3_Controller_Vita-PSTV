@@ -22,6 +22,18 @@ The two VPKs include revised custom LiveArea icons (app metadata version 01.12):
 | [P3Compat.txt](downloads/P3Compat.txt?raw=true) | Automatic detection configuration |
 | [P3Compat-ControllerTest-v1.1.vpk](downloads/P3Compat-ControllerTest-v1.1.vpk?raw=true) | Optional controller input tester |
 
+## VitaShell installation troubleshooting (0xFFFFFFFF)
+
+VitaShell reports this as a generic installation failure. The original downloads have been verified against the GitHub blobs and their archive and icon formats checked, but the cause on physical hardware is not yet confirmed.
+
+Experimental compatibility packages retain the same application executables and icons, use conventional four-letter/five-digit title IDs (`PCIN00001`, `PCTE00001`), new app metadata version `01.13`, and an uncompressed ZIP container. Try the controller tester first:
+
+- [P3Compat-ControllerTest-v1.1-compat.vpk](downloads/compat/P3Compat-ControllerTest-v1.1-compat.vpk?raw=true) — 64,418 bytes
+- [P3Compat-Installer-v1.1-compat.vpk](downloads/compat/P3Compat-Installer-v1.1-compat.vpk?raw=true) — 74,784 bytes
+- [Compatibility package checksums](downloads/compat/SHA256SUMS.txt)
+
+These are diagnostic builds, not a confirmed fix. Because the app IDs differ, they may create separate bubbles. Do not run the installer or change any kernel configuration just to test VPK installation. If they fail, check transferred file sizes, try the original [no-icon installer](https://github.com/rickevans86/P3_Controller_Vita-PSTV/raw/c46bb0569882c5429c432f08229e6fd7d8573c1c/downloads/P3Compat-Installer-v1.1.vpk) and [no-icon tester](https://github.com/rickevans86/P3_Controller_Vita-PSTV/raw/c46bb0569882c5429c432f08229e6fd7d8573c1c/downloads/P3Compat-ControllerTest-v1.1.vpk), and report the stage at which VitaShell displays the error. The kernel plugin is unchanged.
+
 ## Compatibility
 
 | Device / feature | Status |
