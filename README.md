@@ -4,6 +4,14 @@ P3Compat is a taiHEN kernel plugin for modded PlayStation TV (PSTV) systems runn
 
 **Current version: v1.1 beta.** The project owner confirmed wireless operation of two aftermarket P3 controllers and one genuine DualShock 3, including reconnection following a console reboot. Compatibility with every clone, other firmware versions and handheld PS Vita has not been verified.
 
+## v1.2 standby/resume beta
+
+A separate experimental build is available for the reported Bluetooth reconnection failure after standby. It resets only transient plugin session tracking on a recognized resume notification and adds power-event diagnostics. Cold-boot behavior and the v1.1 firmware/activation guards are retained. Host tests and cross-compilation pass; the physical standby fix is **not yet verified**.
+
+- [P3Compat-v1.2.skprx](downloads/beta/P3Compat-v1.2.skprx?raw=true) — manual beta kernel installation.
+- [Test and rollback instructions](plugin-v1.2/README.md) · [SHA-256](downloads/beta/SHA256SUMS.txt)
+- The existing installer still installs the hardware-tested v1.1 kernel. Do not activate both kernels simultaneously.
+
 ## Applications
 
 | P3Compat Installer | P3Compat Controller Tester |
